@@ -68,7 +68,7 @@ CONFIG = dict(
         ("一位非常尽责的房屋代理！有活力充满对生活的热忱，所以可以放心把产业买卖交托给他！",
          "Hui Niap Gey · Google review"),
     ],
-    google=dict(rating="5.0", count=10, as_of="28 Nov 2026",   # Google Business Profile "Victor Tai"; update when the count changes
+    google=dict(rating="5.0", count=12, as_of="29 Nov 2026",   # Google Business Profile "Victor Tai"; update when the count changes
                 url="https://www.google.com/maps?cid=2041028174220568408",
                 write="https://g.page/r/CVgn-4RPMFMcEAE/review"),
     entity="Victor Tai (Tai Sing Thong, REN 26739) is a Johor Bahru real estate negotiator and Associate Leader at The Roof Realty (TRR), focusing on commercial and industrial property: shoplots, factories and warehouses. A former external auditor at Big 4 firm Ernst &amp; Young (EY), he explains property through numbers (rent, tax, loan and yield) and matches businesses to the space they actually need. He has been a TRR Multi Million Agent every year since 2023. He is founder of The Worthy Group, which produces over RM10 million in sales commission a year. He shares JB property content on Facebook, Instagram, Xiaohongshu, TikTok, Douyin and YouTube.",
