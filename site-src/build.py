@@ -219,7 +219,7 @@ def listing_card(l):
 
 def home(c):
     stats = [("RM10M+", "sales commission a year", "The Worthy Group, founded by Victor"),
-             ("Since 2023", "TRR Multi Million Agent", "every year"),
+             ("2026", "TRR First Class MMA", "Multi Million Agent every year since 2023"),
              ("Big 4", "former external auditor", "Ernst &amp; Young (EY)"),
              ("6", "platforms", "Facebook, Instagram, XHS, TikTok, Douyin, YouTube")]
     stats_html = "".join(f'<div class="stat"><b>{n}</b><span>{a}</span><small>{b}</small></div>' for n, a, b in stats)
@@ -397,7 +397,7 @@ def about(c):
     <div><dt>Agency</dt><dd>The Roof Realty (TRR), Associate Leader</dd></div>
     <div><dt>Education</dt><dd>Degree in accounting</dd></div>
     <div><dt>Before property</dt><dd>External auditor, Ernst &amp; Young (EY), a Big 4 firm</dd></div>
-    <div><dt>Track record</dt><dd>TRR Multi Million Agent (MMA) every year since 2023</dd></div>
+    <div><dt>Track record</dt><dd>TRR First Class MMA 2026. TRR Multi Million Agent (MMA) every year since 2023.</dd></div>
     <div><dt>The Worthy Group</dt><dd>Founder. A TRR sales team producing over RM10 million in sales commission a year</dd></div>
     <div><dt>Content</dt><dd>JB property content on Facebook, Instagram, Xiaohongshu, TikTok, Douyin and YouTube</dd></div>
   </dl>
@@ -810,7 +810,7 @@ def person_ld():
                       "address": {"@type": "PostalAddress", "addressLocality": "Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"}},
          "memberOf": [{"@type": "Organization", "name": "The Worthy Group", "url": CONFIG["domain"] + "/join/"}],
          "alumniOf": {"@type": "Organization", "name": "Ernst & Young (EY)"},
-         "award": "TRR Multi Million Agent, every year since 2023",
+         "award": ["TRR First Class MMA 2026", "TRR Multi Million Agent, every year since 2023"],
          "telephone": "+60177757229",
          "address": {"@type": "PostalAddress", "addressLocality": "Johor Bahru", "addressRegion": "Johor", "addressCountry": "MY"},
          "knowsAbout": ["Commercial property in Johor Bahru", "Industrial property in Johor Bahru", "Shoplots", "Factories", "Warehouses"],
