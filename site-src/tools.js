@@ -77,23 +77,23 @@
     });
   }
 
-  /* Estimate: yearly rent / 250 rounded up, x years, + RM10 once. The Act's own bands are RM1 (to 1 yr) and RM3 (over 1 to 3 yrs) per RM250. */
-  window.vtStamp=function(rent,years){var u=Math.ceil(Math.round(rent*12*100)/100/250);return {est:u*years+10,act:u*(years<=1?1:3)+10}};
+  /* Stamp Act 1949, First Schedule, item 49(a): per RM250 of yearly rent or part of it, by tenancy length. Excludes RM10 for the duplicate copy. */
+  window.vtStamp=function(rent,years){return Math.ceil(Math.round(rent*12*100)/100/250)*(years<=1?1:years<=3?3:years<=5?5:7)};
   function movein(){
     bind("move-form",function(){
-      var r=num("move-rent"),y=+$("move-years").value,st=r?vtStamp(r,y):{est:0,act:0},fee=r*num("move-fee");
+      var r=num("move-rent"),y=+$("move-years").value,st=r?vtStamp(r,y):0,fee=r*num("move-fee");
       var mth=function(id){var n=num(id);return n+(n===1?" month":" months")};
       var L=[["Advance rent, "+mth("move-adv"),r*num("move-adv")],["Security deposit, "+mth("move-sec"),r*num("move-sec")]];
       if(num("move-util"))L.push(["Utility deposit, "+mth("move-util"),r*num("move-util")]);
       if(fee)L.push(["Agent fee with 8% service tax",fee*1.08]);
-      L.push(["Stamping fee (estimate)",st.est]);
+      L.push(["Stamping fee (estimate)",st]);L.push(["Stamping, duplicate copy",10]);
       var box=$("move-lines"),tot=0;box.textContent="";
       L.forEach(function(x){tot+=x[1];var d=document.createElement("div");d.className="cost";var a=document.createElement("span"),b=document.createElement("b");a.textContent=x[0];b.textContent=rm(x[1]);d.appendChild(a);d.appendChild(b);box.appendChild(d)});
       var dep=r*(num("move-sec")+num("move-util"));
       $("move-total").textContent=r?rm(tot):"Type in the rent";
       $("move-sub").textContent=r?rm(dep)+" of this is deposit, normally returned at the end if the terms are met.":"";
-      $("move-stampnote").textContent=r&&st.act>st.est?"Prepare a little more for stamping. Under the Stamp Act bands, a "+y+"-year tenancy at this rent comes to "+rm(st.act)+", which is "+rm(st.act-st.est)+" more than the estimate above. LHDN decides the final amount.":"The stamping fee is an estimate. LHDN decides the final amount.";
-      $("move-wa").href=wa(["Hi Victor, I used the move-in cost calculator on your website.","","Factory rent: "+rm(r)+" a month","Tenancy: "+y+(y===1?" year":" years"),"Estimated cash needed: "+rm(tot),"","Can you help me check this?"]);
+      $("move-stampnote").textContent="The stamping fee is an estimate. LHDN decides the final amount.";
+      $("move-wa").href=wa(["Hi Victor, I used the move-in cost calculator on your website.","","Factory rent: "+rm(r)+" a month","Tenancy: "+$("move-years").selectedOptions[0].text,"Estimated cash needed: "+rm(tot),"","Can you help me check this?"]);
     });
   }
   window.initTools=function(){if($("worth-form"))worth();if($("find-form"))finder();if($("move-form"))movein()};

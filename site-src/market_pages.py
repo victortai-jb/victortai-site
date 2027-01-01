@@ -49,7 +49,7 @@ FINDER_FAQ = [
 MOVEIN_FAQ = [
     ("What do I pay before moving into a rented factory in Johor Bahru?", "Usually the first month's rent in advance, a security deposit, sometimes a utility deposit, and stamping for the tenancy agreement. Renovation and machine set-up come on top."),
     ("How many months of deposit is normal?", "This calculator starts with a two-month security deposit. The landlord sets the actual terms, so change the number to match your offer."),
-    ("How is the stamping fee estimated?", "Yearly rent divided by 250, rounded up, multiplied by the years of tenancy, plus RM10. This is an estimate. The Inland Revenue Board (LHDN) decides the actual duty."),
+    ("How is the stamping fee estimated?", "Take the yearly rent, divide by 250 and round up. Multiply by RM1 for a tenancy of up to 1 year, RM3 for over 1 to 3 years, RM5 for over 3 to 5 years, or RM7 for over 5 years. Add RM10 for the duplicate copy. Example: RM6,000 a month for 2 years is RM864, plus RM10. This is an estimate. The Inland Revenue Board (LHDN) decides the actual duty."),
 ]
 
 def register(B):
@@ -162,7 +162,7 @@ def register(B):
 <section class="calc">
   <form class="panel" id="move-form" autocomplete="off">
     {row("move-rent", "Monthly rent", "10,000", "RM")}
-    {sel("move-years", "Tenancy", [("1", "1 year"), ("2", "2 years"), ("3", "3 years")])}
+    {sel("move-years", "Tenancy", [("1", "1 year"), ("2", "2 years"), ("3", "3 years"), ("4", "4 years"), ("5", "5 years"), ("6", "Over 5 years")])}
     <div class="grp">Terms from your landlord</div>
     {row("move-adv", "Advance rent", "1", "", "mth")}
     {row("move-sec", "Security deposit", "2", "", "mth")}
@@ -181,7 +181,7 @@ def register(B):
   <li>Power upgrade and new utility accounts.</li>
   <li>Legal fees for the tenancy agreement, if a lawyer prepares it.</li>
   <li>Service tax on rent, if your landlord charges it.</li></ul>
-  <p>All figures are estimates. The stamping fee uses yearly rent ÷ 250, rounded up, × years, plus RM10. Duty bands: <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" rel="noopener">Stamp Act 1949, First Schedule, item 49(a)</a>.</p>
+  <p>All figures are estimates. The stamping fee is RM1, RM3, RM5 or RM7 for every RM250 of yearly rent, for tenancies of up to 1, 3, 5 or more than 5 years, plus RM10 for the duplicate copy. Source: LHDN, <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" rel="noopener">Stamp Act 1949, First Schedule, item 49(a)</a>.</p>
   <p><a href="{c.url("finder")}">Find a factory ›</a></p></section>
 ''' + faq_html(MOVEIN_FAQ)
 
