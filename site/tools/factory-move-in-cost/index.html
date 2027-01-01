@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Factory Rental Move-in Cost Calculator, Malaysia | Victor Tai</title>
+<meta name="description" content="Work out the cash you need before renting a factory: advance rent, security deposit, utility deposit and an estimate of the stamping fee.">
+<link rel="canonical" href="https://victortai.my/tools/factory-move-in-cost/">
+<meta property="og:type" content="website"><meta property="og:title" content="Factory Rental Move-in Cost Calculator, Malaysia | Victor Tai">
+<meta property="og:description" content="Work out the cash you need before renting a factory: advance rent, security deposit, utility deposit and an estimate of the stamping fee."><meta property="og:url" content="https://victortai.my/tools/factory-move-in-cost/">
+<meta name="author" content="Victor Tai (Tai Sing Thong)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=41393199">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Factory Rental Move-in Cost Calculator, Malaysia", "description": "Work out the cash you need before renting a factory: advance rent, security deposit, utility deposit and an estimate of the stamping fee.", "url": "https://victortai.my/tools/factory-move-in-cost/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR"}, "author": {"@id": "https://victortai.my/#victor-tai", "@type": "Person", "name": "Victor Tai"}, "dateModified": "2027-01-01"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What do I pay before moving into a rented factory in Johor Bahru?", "acceptedAnswer": {"@type": "Answer", "text": "Usually the first month's rent in advance, a security deposit, sometimes a utility deposit, and stamping for the tenancy agreement. Renovation and machine set-up come on top."}}, {"@type": "Question", "name": "How many months of deposit is normal?", "acceptedAnswer": {"@type": "Answer", "text": "This calculator starts with a two-month security deposit. The landlord sets the actual terms, so change the number to match your offer."}}, {"@type": "Question", "name": "How is the stamping fee estimated?", "acceptedAnswer": {"@type": "Answer", "text": "Yearly rent divided by 250, rounded up, multiplied by the years of tenancy, plus RM10. This is an estimate. The Inland Revenue Board (LHDN) decides the actual duty."}}]}</script>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <a class="brand" href="/">Victor Tai</a>
+  <nav aria-label="Main"><a href="/units/">Units</a><a href="/market/johor-bahru-factory-shop-rent/">Rents</a><a href="/find-factory-warehouse-johor-bahru/">Find space</a><a href="/tools/vacancy-cost/">For landlords</a><a href="/about/">About</a><a href="/join/">Join the team</a></nav>
+  <a class="navbtn" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20found%20you%20through%20your%20website.">Ask VT</a>
+  
+</header>
+<main>
+<section class="hero solo"><div><p class="eyebrow">Tool for tenants</p><h1 class="h1m">How much cash do I need to rent a factory?</h1><p class="lead">Rent is only the start. Add the deposits and stamping, and see the full amount to prepare before you get the keys.</p><p class="byline">By Victor Tai (Tai Sing Thong), REN 26739, The Roof Realty · Updated 1 January 2027</p></div></section>
+<section class="calc">
+  <form class="panel" id="move-form" autocomplete="off">
+    <div class="row"><label for="move-rent">Monthly rent</label><div class="field"><span>RM</span><input id="move-rent" inputmode="decimal" value="10,000"></div></div>
+    <div class="row wide"><label for="move-years">Tenancy</label><select id="move-years"><option value="1">1 year</option><option value="2">2 years</option><option value="3">3 years</option></select></div>
+    <div class="grp">Terms from your landlord</div>
+    <div class="row"><label for="move-adv">Advance rent</label><div class="field"><input id="move-adv" inputmode="decimal" value="1"><span>mth</span></div></div>
+    <div class="row"><label for="move-sec">Security deposit</label><div class="field"><input id="move-sec" inputmode="decimal" value="2"><span>mth</span></div></div>
+    <div class="row"><label for="move-util">Utility deposit</label><div class="field"><input id="move-util" inputmode="decimal" value="0"><span>mth</span></div></div><p class="hint">Some landlords ask for half a month or one month. Type in what yours asks.</p>
+    <div class="row"><label for="move-fee">Agent fee you pay</label><div class="field"><input id="move-fee" inputmode="decimal" value="0"><span>mth</span></div></div><p class="hint">Depends on the deal. If you pay one, 8% service tax is added.</p>
+  </form>
+  <div class="results" aria-live="polite">
+    <div class="verdict plain"><p>Estimated cash before moving in</p><div class="big" id="move-total"></div><p id="move-sub"></p></div>
+    <div class="panel" id="move-lines"></div>
+    <p class="note" id="move-stampnote"></p>
+    <a class="btn block" id="move-wa" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20used%20the%20move-in%20cost%20calculator%20on%20your%20website.">Ask Victor to check this</a>
+  </div>
+</section>
+<section><h2>What is not included.</h2><ul class="steps">
+  <li>Renovation, racking and machine installation.</li>
+  <li>Power upgrade and new utility accounts.</li>
+  <li>Legal fees for the tenancy agreement, if a lawyer prepares it.</li>
+  <li>Service tax on rent, if your landlord charges it.</li></ul>
+  <p>All figures are estimates. The stamping fee uses yearly rent ÷ 250, rounded up, × years, plus RM10. Duty bands: <a href="https://www.hasil.gov.my/wp-content/uploads/Stamp-Act-Act-378-online-version-as-at-1-January-2026.pdf" rel="noopener">Stamp Act 1949, First Schedule, item 49(a)</a>.</p>
+  <p><a href="/tools/find-factory/">Find a factory ›</a></p></section>
+<section><h2>Questions.</h2><div class="faq"><article><h3>What do I pay before moving into a rented factory in Johor Bahru?</h3><p>Usually the first month's rent in advance, a security deposit, sometimes a utility deposit, and stamping for the tenancy agreement. Renovation and machine set-up come on top.</p></article><article><h3>How many months of deposit is normal?</h3><p>This calculator starts with a two-month security deposit. The landlord sets the actual terms, so change the number to match your offer.</p></article><article><h3>How is the stamping fee estimated?</h3><p>Yearly rent divided by 250, rounded up, multiplied by the years of tenancy, plus RM10. This is an estimate. The Inland Revenue Board (LHDN) decides the actual duty.</p></article></div></section>
+</main>
+<footer class="foot">
+  <p><strong>Victor Tai (Tai Sing Thong)</strong> · REN 26739 · The Roof Realty · Johor Bahru, Malaysia</p>
+  <p>WhatsApp <a href="https://wa.me/60177757229" rel="me">+6017-775 7229</a></p>
+  <p class="socials"><a href="https://www.facebook.com/share/1Xb4AGVCfv/" rel="me">Facebook</a> · <a href="https://www.facebook.com/200843523787654" rel="me">Facebook Page</a> · <a href="https://www.instagram.com/victor_lin_dao/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@victortai92" rel="me">TikTok</a> · <a href="https://www.youtube.com/@VictorLinDao92" rel="me">YouTube</a> · <a href="https://xhslink.cn/m/2DWDDkfRTQM" rel="me">Xiaohongshu</a> · <a href="https://www.douyin.com/user/MS4wLjABAAAAfKpoUUaOoF7L4MM144zqRURAXpMu5CcbGpF7_7wQWyM" rel="me">Douyin</a> · <a href="https://www.google.com/maps?cid=2041028174220568408" rel="me">Google</a></p>
+  <p class="small">Figures on this site are for general reference. Confirm tax and loan matters with your tax agent and banker. Last updated 2027-01-01.</p>
+</footer>
+<a class="wa-float" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20found%20you%20through%20your%20website.">WhatsApp Victor</a>
+</div>
+<script src="/assets/tools.js?v=41393199"></script><script>initTools()</script>
+</body>
+</html>

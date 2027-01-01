@@ -1,0 +1,279 @@
+{
+ "period": [
+  "2026-11-06",
+  "2027-01-01"
+ ],
+ "updated": "2027-01-01",
+ "min_n": 8,
+ "limits": {
+  "ind": [
+   0.8,
+   6.0
+  ],
+  "gf": [
+   1.0,
+   15.0
+  ],
+  "uf": [
+   0.4,
+   5.0
+  ]
+ },
+ "cells": {
+  "ind": {
+   "Pasir Gudang / Kota Masai": {
+    "n": 20,
+    "p25": 1.29,
+    "median": 1.71,
+    "p75": 2.12
+   },
+   "Masai / Seri Alam": {
+    "n": 9,
+    "p25": 1.7,
+    "median": 1.71,
+    "p75": 1.99
+   },
+   "Permas Jaya": {
+    "n": 5
+   },
+   "Senai / Kulai": {
+    "n": 67,
+    "p25": 1.66,
+    "median": 2.0,
+    "p75": 2.33
+   },
+   "Gelang Patah": {
+    "n": 12,
+    "p25": 1.79,
+    "median": 2.48,
+    "p75": 2.87
+   },
+   "Iskandar Puteri / Bukit Indah": {
+    "n": 1
+   },
+   "Dato Onn / Kempas / Eco Business Park 1": {
+    "n": 43,
+    "p25": 1.95,
+    "median": 2.22,
+    "p75": 2.74
+   },
+   "Ulu Tiram / Desa Cemerlang": {
+    "n": 32,
+    "p25": 1.73,
+    "median": 2.01,
+    "p75": 2.44
+   },
+   "Mount Austin / Tebrau": {
+    "n": 4
+   },
+   "Johor Jaya / Taman Molek": {
+    "n": 4
+   },
+   "Tampoi / Larkin / Perling": {
+    "n": 6
+   },
+   "Skudai": {
+    "n": 22,
+    "p25": 1.72,
+    "median": 2.04,
+    "p75": 2.52
+   },
+   "JB City / Southkey": {
+    "n": 0
+   },
+   "_all": {
+    "n": 225,
+    "p25": 1.67,
+    "median": 2.0,
+    "p75": 2.5
+   }
+  },
+  "gf": {
+   "Pasir Gudang / Kota Masai": {
+    "n": 26,
+    "p25": 1.85,
+    "median": 2.25,
+    "p75": 2.82
+   },
+   "Masai / Seri Alam": {
+    "n": 8,
+    "p25": 1.37,
+    "median": 1.47,
+    "p75": 2.03
+   },
+   "Permas Jaya": {
+    "n": 18,
+    "p25": 2.54,
+    "median": 4.2,
+    "p75": 4.79
+   },
+   "Senai / Kulai": {
+    "n": 23,
+    "p25": 1.6,
+    "median": 2.11,
+    "p75": 2.92
+   },
+   "Gelang Patah": {
+    "n": 5
+   },
+   "Iskandar Puteri / Bukit Indah": {
+    "n": 32,
+    "p25": 3.0,
+    "median": 5.72,
+    "p75": 6.51
+   },
+   "Dato Onn / Kempas / Eco Business Park 1": {
+    "n": 12,
+    "p25": 3.04,
+    "median": 3.67,
+    "p75": 4.52
+   },
+   "Ulu Tiram / Desa Cemerlang": {
+    "n": 16,
+    "p25": 1.45,
+    "median": 1.62,
+    "p75": 2.14
+   },
+   "Mount Austin / Tebrau": {
+    "n": 43,
+    "p25": 2.92,
+    "median": 3.75,
+    "p75": 4.63
+   },
+   "Johor Jaya / Taman Molek": {
+    "n": 18,
+    "p25": 2.2,
+    "median": 2.51,
+    "p75": 2.86
+   },
+   "Tampoi / Larkin / Perling": {
+    "n": 5
+   },
+   "Skudai": {
+    "n": 38,
+    "p25": 1.82,
+    "median": 2.35,
+    "p75": 3.49
+   },
+   "JB City / Southkey": {
+    "n": 12,
+    "p25": 3.2,
+    "median": 3.96,
+    "p75": 5.26
+   },
+   "_all": {
+    "n": 256,
+    "p25": 2.08,
+    "median": 2.86,
+    "p75": 4.32
+   }
+  },
+  "uf": {
+   "Pasir Gudang / Kota Masai": {
+    "n": 15,
+    "p25": 0.75,
+    "median": 0.97,
+    "p75": 1.15
+   },
+   "Masai / Seri Alam": {
+    "n": 5
+   },
+   "Permas Jaya": {
+    "n": 17,
+    "p25": 1.02,
+    "median": 1.42,
+    "p75": 1.59
+   },
+   "Senai / Kulai": {
+    "n": 16,
+    "p25": 0.66,
+    "median": 0.9,
+    "p75": 1.15
+   },
+   "Gelang Patah": {
+    "n": 4
+   },
+   "Iskandar Puteri / Bukit Indah": {
+    "n": 27,
+    "p25": 1.1,
+    "median": 1.39,
+    "p75": 2.02
+   },
+   "Dato Onn / Kempas / Eco Business Park 1": {
+    "n": 15,
+    "p25": 1.41,
+    "median": 1.62,
+    "p75": 2.02
+   },
+   "Ulu Tiram / Desa Cemerlang": {
+    "n": 11,
+    "p25": 0.67,
+    "median": 0.84,
+    "p75": 0.93
+   },
+   "Mount Austin / Tebrau": {
+    "n": 37,
+    "p25": 1.09,
+    "median": 1.43,
+    "p75": 1.67
+   },
+   "Johor Jaya / Taman Molek": {
+    "n": 10,
+    "p25": 0.83,
+    "median": 0.95,
+    "p75": 1.16
+   },
+   "Tampoi / Larkin / Perling": {
+    "n": 7
+   },
+   "Skudai": {
+    "n": 23,
+    "p25": 0.81,
+    "median": 1.14,
+    "p75": 1.5
+   },
+   "JB City / Southkey": {
+    "n": 11,
+    "p25": 1.45,
+    "median": 1.6,
+    "p75": 2.35
+   },
+   "_all": {
+    "n": 198,
+    "p25": 0.93,
+    "median": 1.24,
+    "p75": 1.61
+   }
+  }
+ },
+ "factory_size": [
+  {
+   "band": "Under 5,000 sqft",
+   "n": 62,
+   "p25": 1.63,
+   "median": 1.95,
+   "p75": 2.31
+  },
+  {
+   "band": "5,000 to 9,999 sqft",
+   "n": 77,
+   "p25": 1.63,
+   "median": 2.0,
+   "p75": 2.38
+  },
+  {
+   "band": "10,000 to 19,999 sqft",
+   "n": 35,
+   "p25": 1.77,
+   "median": 2.0,
+   "p75": 2.34
+  },
+  {
+   "band": "20,000 sqft and above",
+   "n": 51,
+   "p25": 1.75,
+   "median": 2.3,
+   "p75": 2.65
+  }
+ ]
+}

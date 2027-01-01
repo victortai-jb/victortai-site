@@ -8,7 +8,7 @@ import base64
 import json, os, shutil, html
 from urllib.parse import quote
 import hashlib
-ASSET_V=hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site.css'),'rb').read()+open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'calc.js'),'rb').read()).hexdigest()[:8]
+ASSET_V=hashlib.md5(b"".join(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),f),'rb').read() for f in ('site.css','calc.js','tools.js'))).hexdigest()[:8]
 
 # ---------- CONFIG: replace the TODO values, then rebuild ----------
 CONFIG = dict(
@@ -133,7 +133,7 @@ class Ctx:
 
 # ---------- shared chrome ----------
 def header(c, page):
-    nav = [("units", "Units"), ("space", "Find space"), ("tool", "For landlords"), ("about", "About"), ("join", "Join the team")]
+    nav = [("units", "Units"), ("market", "Rents"), ("space", "Find space"), ("tool", "For landlords"), ("about", "About"), ("join", "Join the team")]
     navwa = f'<a class="navbtn" href="{wa("Hi Victor, I found you through your website.")}">Ask VT</a>'
     cur = ' aria-current="page"'
     links = "".join(
@@ -146,13 +146,13 @@ def header(c, page):
   {f'<a class="lang" href="{c.url(page, other)}">{"English" if other == "en" else "中文"}</a>' if len(LANGS) > 1 else ""}
 </header>'''
 
-def footer(c):
+def footer(c, page=None):
     return f'''<footer class="foot">
   <p><strong>Victor Tai (Tai Sing Thong)</strong> · {REN(c.lang)} · The Roof Realty · Johor Bahru, Malaysia</p>
   <p>WhatsApp <a href="{CONFIG["wa"]}" rel="me">{CONFIG["phone_display"]}</a></p>
   <p class="socials">{" · ".join(f'<a href="{u}" rel="me">{n}</a>' for n, h, u in CONFIG["socials"] if u)}</p>
   <p class="small">{c.t("Figures on this site are for general reference. Confirm tax and loan matters with your tax agent and banker.",
-                         "本站数字仅供参考。税务和贷款细节请向你的 tax agent 和银行确认。")} {c.t("Last updated", "最后更新")} {CONFIG["updated"]}.</p>
+                         "本站数字仅供参考。税务和贷款细节请向你的 tax agent 和银行确认。")} {c.t("Last updated", "最后更新")} {LASTMOD.get(page, CONFIG["updated"])}.</p>
 </footer>
 <a class="wa-float" href="{wa("Hi Victor, I found you through your website.")}">WhatsApp Victor</a>'''
 
@@ -297,6 +297,7 @@ def home(c):
 </section>
 {videos}
 {reads(c)}
+{MP.tiles(c)}
 {by_area}
 <section>
   <div class="stats">{stats_html}</div>
@@ -375,6 +376,7 @@ def space(c):
 <section>
   <h2>Compare the full cost, not only the rent</h2>
   <p>Two units with the same monthly rent can cost very different amounts to occupy. Before choosing, add up the rent, the security and utility deposits, stamp duty on the tenancy, renovation and power upgrades, and the cost of reinstating the unit when you leave. I put these in one table for every unit on your short list.</p>
+  <p><a href="{c.url("finder")}">Search factories by size, power and budget ›</a> · <a href="{c.url("movein")}">Work out the move-in cost ›</a></p>
   <p class="byline">By Victor Tai (Tai Sing Thong), {REN(c.lang)}, The Roof Realty · Updated {CONFIG["updated"]}</p>
 </section>'''
 
@@ -534,6 +536,7 @@ def tool(c):
   <p>{c.t(
     "Both options are measured over the same window: the waiting time plus one tenancy term. If you accept, the tenant moves in now and is assumed to renew at the same rent. If you wait, the unit earns nothing until the tenant at your expected rent arrives. Agent fee and service tax are deducted on both sides. Your instalment is paid either way, so it is left out of the comparison and shown separately. Interest is estimated at 70% of the instalment.",
     "两边用同样的时间长度来比：等待的时间加一个租约期。接 offer，租客现在就入住，假设到期后用同样租金续租。等的话，期望租金的租客出现之前，单位没有收入。两边都扣中介费和 SST。供期两边都要付，所以不放进比较，另外列出来。利息以供期的 70% 估算。")}</p>
+  <p>Not sure what rent to expect? <a href="{c.url("worth")}">Estimate it from listings in your area ›</a></p>
   <p>{c.t("New to this? Read the guide first:", "")} <a href="/guides/vacancy-cost-shop-factory-johor-bahru/">How much does an empty shop or factory really cost in Johor Bahru?</a></p>
   <p class="byline">{c.t("By", "作者")} Victor Tai (Tai Sing Thong), {REN(c.lang)}, The Roof Realty · {c.t("Updated", "更新")} {CONFIG["updated"]}</p>
 </section>
@@ -543,6 +546,8 @@ def tool(c):
   {cta(c, "Send Victor your unit", "", "Hi Victor, I used the vacancy cost calculator on your website. Can you check my numbers? My unit is at: ")}
 </section>'''
 
+# Date each page's content last changed (sitemap lastmod and footer). Pages not listed use CONFIG["updated"].
+LASTMOD = {"home": "2027-01-01", "space": "2027-01-01", "tool": "2027-01-01", "about": "2026-12-25", "join": "2026-12-25"}
 BUILDERS = dict(home=home, space=space, about=about, join=join, tool=tool)
 META = {
     ("en", "home"): ("Shops, Offices, Factories & Warehouses in Johor Bahru | Victor Tai (REN 26739)",
@@ -800,6 +805,11 @@ for slug, gtitle, gdesc, gdate, gfn in GUIDES:
                    "url": CONFIG["domain"] + PATHS[k], "datePublished": gdate, "dateModified": CONFIG["updated"],
                    "inLanguage": "en", "author": {"@id": CONFIG["domain"] + "/#victor-tai", "@type": "Person", "name": "Victor Tai"}}
 
+# ---------- market rents page and tools (data/market.json, tools.js) ----------
+import sys
+import market_pages as MP
+MP.register(sys.modules[__name__])
+
 def person_ld():
     names = ["Tai Sing Thong"] + ([CONFIG["zh_name"]] if CONFIG["zh_name"] else [])
     d = {"@context": "https://schema.org", "@type": "Person", "@id": CONFIG["domain"] + "/#victor-tai",
@@ -837,7 +847,7 @@ def real_page(lang, page):
     canon = CONFIG["domain"] + real_url(lang, page)
     alts = "" if len(LANGS) < 2 else "".join(f'<link rel="alternate" hreflang="{hl}" href="{CONFIG["domain"] + real_url(l, page)}">'
                    for hl, l in (("en", "en"), ("zh-Hans", "zh"), ("x-default", "en")))
-    lds = [person_ld()] if page in ("home", "about") else ([EXTRA_LD[page]] if page in EXTRA_LD else [])
+    lds = [person_ld()] if page in ("home", "about") else ((EXTRA_LD[page] if isinstance(EXTRA_LD[page], list) else [EXTRA_LD[page]]) if page in EXTRA_LD else [])
     if page == "join":
         lds = [org_ld(), person_ld()]
     if page == "tool":
@@ -851,6 +861,8 @@ def real_page(lang, page):
         calc = f'<script src="/assets/calc.js?v={ASSET_V}"></script><script>initFilter();initTabs();initVideos()</script>'
     if page == "space":
         calc = f'<script src="/assets/calc.js?v={ASSET_V}"></script><script>initBrief()</script>'
+    if page in MP.PATHS and page != "market":
+        calc = f'<script src="/assets/tools.js?v={ASSET_V}"></script><script>initTools()</script>'
     return f'''<!DOCTYPE html>
 <html lang="{"zh-Hans" if lang == "zh" else "en"}">
 <head>
@@ -871,7 +883,7 @@ def real_page(lang, page):
 <main>
 {BUILDERS[page](c)}
 </main>
-{footer(c)}
+{footer(c, page)}
 </div>
 {calc}
 </body>
@@ -881,11 +893,13 @@ def real_page(lang, page):
 def build():
     css = open(os.path.join(HERE, "site.css"), encoding="utf-8").read()
     js = open(os.path.join(HERE, "calc.js"), encoding="utf-8").read()
+    tools_js = open(os.path.join(HERE, "tools.js"), encoding="utf-8").read()
     readme = os.path.join(OUT, "README.txt"); keep = open(readme).read() if os.path.exists(readme) else None
     shutil.rmtree(OUT, ignore_errors=True)
     os.makedirs(os.path.join(OUT, "assets"))
     open(os.path.join(OUT, "assets", "site.css"), "w", encoding="utf-8").write(css)
     open(os.path.join(OUT, "assets", "calc.js"), "w", encoding="utf-8").write(js)
+    open(os.path.join(OUT, "assets", "tools.js"), "w", encoding="utf-8").write(tools_js)
     if CONFIG["photo"]:
         shutil.copy(os.path.join(HERE, CONFIG["photo"]), os.path.join(OUT, CONFIG["photo"]))
     urls = []
@@ -895,7 +909,7 @@ def build():
             d = os.path.join(OUT, rel)
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(real_page(lang, page))
-            urls.append(CONFIG["domain"] + real_url(lang, page))
+            urls.append((CONFIG["domain"] + real_url(lang, page), LASTMOD.get(page, CONFIG["updated"])))
     from PIL import Image
     for rel, (src, width, q) in MEDIA.items():
         dst = os.path.join(OUT, rel); os.makedirs(os.path.dirname(dst), exist_ok=True)
@@ -905,7 +919,7 @@ def build():
     robots = "".join(f"User-agent: {b}\nAllow: /\n\n" for b in bots) + f"User-agent: *\nAllow: /\n\nSitemap: {CONFIG['domain']}/sitemap.xml\n"
     open(os.path.join(OUT, "robots.txt"), "w").write(robots)
     sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-          + "".join(f"  <url><loc>{u}</loc><lastmod>{CONFIG['updated']}</lastmod></url>\n" for u in urls) + "</urlset>\n")
+          + "".join(f"  <url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls) + "</urlset>\n")
     open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
     if keep: open(readme, "w").write(keep)
 
@@ -915,11 +929,11 @@ def build():
         c = Ctx(lang, True)
         for page in PAGES:
             views += (f'<div class="page view" id="v-{lang}-{hid(page)}" lang="{"zh-Hans" if lang == "zh" else "en"}" hidden>'
-                      f'{header(c, page)}<main>{BUILDERS[page](c)}</main>{footer(c)}</div>\n')
+                      f'{header(c, page)}<main>{BUILDERS[page](c)}</main>{footer(c, page)}</div>\n')
     router = '''
 function show(){var h=(location.hash||"").slice(1);var el=document.getElementById("v-"+h)||document.getElementById("v-en-home");
 document.querySelectorAll(".view").forEach(function(v){v.hidden=v!==el});window.scrollTo(0,0)}
-window.addEventListener("hashchange",show);show();initCalc("en");initBrief();initFilter();initTabs();initVideos();'''
+window.addEventListener("hashchange",show);show();initCalc("en");initBrief();initFilter();initTabs();initVideos();initTools();'''
     os.makedirs(PREV, exist_ok=True)
     open(os.path.join(PREV, "index.html"), "w", encoding="utf-8").write(f'''<!DOCTYPE html>
 <html lang="en">
@@ -933,7 +947,7 @@ window.addEventListener("hashchange",show);show();initCalc("en");initBrief();ini
 <body>
 <div class="previewbar">Preview · not live yet</div>
 {views}
-<script>{js}</script>
+<script>{js}{tools_js}</script>
 <script>{router}</script>
 </body>
 </html>

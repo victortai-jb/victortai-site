@@ -293,3 +293,36 @@ main>section.herome{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0
 .reads span{color:#6e6e73;font-size:15px;line-height:1.45}
 #read{text-align:center}
 #read .rsub{color:#6e6e73;font-size:19px;margin:8px auto 0;max-width:560px}
+
+/* market rents and tools */
+.h1m{font-size:clamp(36px,5.6vw,64px)}
+.stats.three{grid-template-columns:repeat(3,1fr);max-width:900px}
+.center2{text-align:center}
+.rents{max-width:820px!important;width:100%;padding:12px 26px;display:block}
+.rents table{font-size:16px}
+.rents td.n,.rents th{white-space:nowrap}
+.rents th,.rents td{padding:12px 6px}
+.rents tr.nd td{color:var(--muted)}
+.rents tr.nd td[colspan]{text-align:right}
+.verdict.plain{background:var(--alt)}
+main>section:nth-of-type(even) .verdict.plain{background:var(--bg)}
+.verdict.plain .big{font-size:clamp(26px,3.4vw,36px)}
+.calc a.btn.block{margin-top:0}
+.calc .panel .hint{margin:0}
+.faq{max-width:820px;display:flex;flex-direction:column;gap:14px}
+.faq article{background:var(--alt);border-radius:20px;padding:24px 26px;display:flex;flex-direction:column;gap:8px}
+main>section:nth-of-type(even) .faq article{background:var(--bg)}
+.faq p{color:var(--muted);font-size:16px}
+.flist{display:flex;flex-direction:column;gap:14px}
+.flist:empty{display:none}
+.fcard{background:var(--alt);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:6px;color:var(--ink)}
+main>section:nth-of-type(even) .fcard{background:var(--bg)}
+.fcard:hover{text-decoration:none}
+.fcard .textlink{color:var(--link);padding-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.tag{font-size:13px;font-weight:600;border-radius:980px;padding:3px 11px}
+.tag.ok{background:var(--good-soft);color:var(--good)} .tag.no{background:var(--bad-soft);color:var(--bad)} .tag.ask{background:#e8e8ed;color:#515154}
+.areas.four{grid-template-columns:repeat(2,1fr);max-width:900px}
+@media (max-width:860px){.stats.three,.areas.four{grid-template-columns:1fr}.area{min-height:0}}
+@media (max-width:480px){.rents{padding:8px 16px}.rents table{font-size:14px}.rents th{font-size:12px}.rents th,.rents td{padding:11px 3px}}
+body:has(#worth-form,#find-form,#move-form) .wa-float{display:none}

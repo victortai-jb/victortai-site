@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What Is My Factory or Shop Worth in Rent? Johor Bahru | Victor Tai</title>
+<meta name="description" content="Free rent estimate for factory and shop owners in Johor Bahru. Pick the area and size to see what similar units are asking per month.">
+<link rel="canonical" href="https://victortai.my/tools/rent-estimate/">
+<meta property="og:type" content="website"><meta property="og:title" content="What Is My Factory or Shop Worth in Rent? Johor Bahru | Victor Tai">
+<meta property="og:description" content="Free rent estimate for factory and shop owners in Johor Bahru. Pick the area and size to see what similar units are asking per month."><meta property="og:url" content="https://victortai.my/tools/rent-estimate/">
+<meta name="author" content="Victor Tai (Tai Sing Thong)">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=41393199">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "What Is My Factory or Shop Worth in Rent? Johor Bahru", "description": "Free rent estimate for factory and shop owners in Johor Bahru. Pick the area and size to see what similar units are asking per month.", "url": "https://victortai.my/tools/rent-estimate/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR"}, "author": {"@id": "https://victortai.my/#victor-tai", "@type": "Person", "name": "Victor Tai"}, "dateModified": "2027-01-01"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out the rent of my factory?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the built-up area in sqft by the asking rent per sqft in your area. A 5,000 sqft factory at RM2.00 per sqft is RM10,000 a month."}}, {"@type": "Question", "name": "Why is a ground floor shop priced differently from the upper floors?", "acceptedAnswer": {"@type": "Answer", "text": "Customers walk into the ground floor, so it rents for more. In our count the middle asking rent is RM2.86 per sqft for ground floors and RM1.24 for upper floors."}}, {"@type": "Question", "name": "Is this a valuation?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is a quick estimate from asking rents. It does not see your unit's condition, frontage, power supply, height or lorry access."}}]}</script>
+</head>
+<body>
+<div class="page">
+<header class="top">
+  <a class="brand" href="/">Victor Tai</a>
+  <nav aria-label="Main"><a href="/units/">Units</a><a href="/market/johor-bahru-factory-shop-rent/">Rents</a><a href="/find-factory-warehouse-johor-bahru/">Find space</a><a href="/tools/vacancy-cost/">For landlords</a><a href="/about/">About</a><a href="/join/">Join the team</a></nav>
+  <a class="navbtn" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20found%20you%20through%20your%20website.">Ask VT</a>
+  
+</header>
+<main>
+<section class="hero solo"><div><p class="eyebrow">Tool for owners</p><h1 class="h1m">What is my factory or shop worth in rent?</h1><p class="lead">Pick the area, type in the size, and see what similar units are asking today. Based on 679 rental listings.</p><p class="byline">By Victor Tai (Tai Sing Thong), REN 26739, The Roof Realty · Updated 1 January 2027</p></div></section>
+<section class="calc">
+  <form class="panel" id="worth-form" autocomplete="off">
+    <div class="row wide"><label for="worth-kind">Property type</label><select id="worth-kind"><option value="ind">Factory or warehouse</option><option value="gf">Shop, ground floor</option><option value="uf">Shop or office, upper floor</option></select></div>
+    <div class="row wide"><label for="worth-area">Area</label><select id="worth-area"><option value="Pasir Gudang / Kota Masai">Pasir Gudang / Kota Masai</option><option value="Masai / Seri Alam">Masai / Seri Alam</option><option value="Permas Jaya">Permas Jaya</option><option value="Senai / Kulai">Senai / Kulai</option><option value="Gelang Patah">Gelang Patah</option><option value="Iskandar Puteri / Bukit Indah">Iskandar Puteri / Bukit Indah</option><option value="Dato Onn / Kempas / Eco Business Park 1">Dato Onn / Kempas / Eco Business Park 1</option><option value="Ulu Tiram / Desa Cemerlang">Ulu Tiram / Desa Cemerlang</option><option value="Mount Austin / Tebrau">Mount Austin / Tebrau</option><option value="Johor Jaya / Taman Molek">Johor Jaya / Taman Molek</option><option value="Tampoi / Larkin / Perling">Tampoi / Larkin / Perling</option><option value="Skudai">Skudai</option><option value="JB City / Southkey">JB City / Southkey</option></select></div>
+    <div class="row"><label for="worth-size"><span id="worth-sizelab">Built-up area</span></label><div class="field"><input id="worth-size" inputmode="decimal" value="5,000"><span>sqft</span></div></div>
+    <p class="hint" id="worth-hint"></p>
+  </form>
+  <div class="results" aria-live="polite">
+    <div class="verdict plain"><p id="worth-lab"></p><div class="big" id="worth-out"></div><p id="worth-sub"></p></div>
+    <p class="note" id="worth-note"></p>
+    <a class="btn block" id="worth-wa" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20used%20the%20rent%20estimate%20on%20your%20website.">Ask Victor to check my unit</a>
+  </div>
+  <script type="application/json" id="market-data">{"min": 8, "cells": {"ind": {"Pasir Gudang / Kota Masai": {"n": 20, "p25": 1.29, "median": 1.71, "p75": 2.12}, "Masai / Seri Alam": {"n": 9, "p25": 1.7, "median": 1.71, "p75": 1.99}, "Permas Jaya": {"n": 5}, "Senai / Kulai": {"n": 67, "p25": 1.66, "median": 2.0, "p75": 2.33}, "Gelang Patah": {"n": 12, "p25": 1.79, "median": 2.48, "p75": 2.87}, "Iskandar Puteri / Bukit Indah": {"n": 1}, "Dato Onn / Kempas / Eco Business Park 1": {"n": 43, "p25": 1.95, "median": 2.22, "p75": 2.74}, "Ulu Tiram / Desa Cemerlang": {"n": 32, "p25": 1.73, "median": 2.01, "p75": 2.44}, "Mount Austin / Tebrau": {"n": 4}, "Johor Jaya / Taman Molek": {"n": 4}, "Tampoi / Larkin / Perling": {"n": 6}, "Skudai": {"n": 22, "p25": 1.72, "median": 2.04, "p75": 2.52}, "JB City / Southkey": {"n": 0}, "_all": {"n": 225, "p25": 1.67, "median": 2.0, "p75": 2.5}}, "gf": {"Pasir Gudang / Kota Masai": {"n": 26, "p25": 1.85, "median": 2.25, "p75": 2.82}, "Masai / Seri Alam": {"n": 8, "p25": 1.37, "median": 1.47, "p75": 2.03}, "Permas Jaya": {"n": 18, "p25": 2.54, "median": 4.2, "p75": 4.79}, "Senai / Kulai": {"n": 23, "p25": 1.6, "median": 2.11, "p75": 2.92}, "Gelang Patah": {"n": 5}, "Iskandar Puteri / Bukit Indah": {"n": 32, "p25": 3.0, "median": 5.72, "p75": 6.51}, "Dato Onn / Kempas / Eco Business Park 1": {"n": 12, "p25": 3.04, "median": 3.67, "p75": 4.52}, "Ulu Tiram / Desa Cemerlang": {"n": 16, "p25": 1.45, "median": 1.62, "p75": 2.14}, "Mount Austin / Tebrau": {"n": 43, "p25": 2.92, "median": 3.75, "p75": 4.63}, "Johor Jaya / Taman Molek": {"n": 18, "p25": 2.2, "median": 2.51, "p75": 2.86}, "Tampoi / Larkin / Perling": {"n": 5}, "Skudai": {"n": 38, "p25": 1.82, "median": 2.35, "p75": 3.49}, "JB City / Southkey": {"n": 12, "p25": 3.2, "median": 3.96, "p75": 5.26}, "_all": {"n": 256, "p25": 2.08, "median": 2.86, "p75": 4.32}}, "uf": {"Pasir Gudang / Kota Masai": {"n": 15, "p25": 0.75, "median": 0.97, "p75": 1.15}, "Masai / Seri Alam": {"n": 5}, "Permas Jaya": {"n": 17, "p25": 1.02, "median": 1.42, "p75": 1.59}, "Senai / Kulai": {"n": 16, "p25": 0.66, "median": 0.9, "p75": 1.15}, "Gelang Patah": {"n": 4}, "Iskandar Puteri / Bukit Indah": {"n": 27, "p25": 1.1, "median": 1.39, "p75": 2.02}, "Dato Onn / Kempas / Eco Business Park 1": {"n": 15, "p25": 1.41, "median": 1.62, "p75": 2.02}, "Ulu Tiram / Desa Cemerlang": {"n": 11, "p25": 0.67, "median": 0.84, "p75": 0.93}, "Mount Austin / Tebrau": {"n": 37, "p25": 1.09, "median": 1.43, "p75": 1.67}, "Johor Jaya / Taman Molek": {"n": 10, "p25": 0.83, "median": 0.95, "p75": 1.16}, "Tampoi / Larkin / Perling": {"n": 7}, "Skudai": {"n": 23, "p25": 0.81, "median": 1.14, "p75": 1.5}, "JB City / Southkey": {"n": 11, "p25": 1.45, "median": 1.6, "p75": 2.35}, "_all": {"n": 198, "p25": 0.93, "median": 1.24, "p75": 1.61}}}}</script>
+</section>
+<section><h2>What moves the rent.</h2><ul class="steps">
+  <li><strong>Factories:</strong> power supply, clear height, floor loading, and whether a container lorry can turn in.</li>
+  <li><strong>Shops:</strong> main road or inner road, corner or intermediate lot, parking, and the shops beside you.</li>
+  <li><strong>Both:</strong> condition, lease length, and how long you can afford to wait.</li></ul>
+  <p>These are asking rents from listings, not signed rents. The rent finally agreed is often different. Listings counted: 6 November 2026 to 1 January 2027. <a href="/market/johor-bahru-factory-shop-rent/">See every area and how we count ›</a></p>
+  <p>Have an offer already? <a href="/tools/vacancy-cost/">Check whether to accept it or wait ›</a></p></section>
+<section><h2>Questions.</h2><div class="faq"><article><h3>How do I work out the rent of my factory?</h3><p>Multiply the built-up area in sqft by the asking rent per sqft in your area. A 5,000 sqft factory at RM2.00 per sqft is RM10,000 a month.</p></article><article><h3>Why is a ground floor shop priced differently from the upper floors?</h3><p>Customers walk into the ground floor, so it rents for more. In our count the middle asking rent is RM2.86 per sqft for ground floors and RM1.24 for upper floors.</p></article><article><h3>Is this a valuation?</h3><p>No. It is a quick estimate from asking rents. It does not see your unit's condition, frontage, power supply, height or lorry access.</p></article></div></section>
+</main>
+<footer class="foot">
+  <p><strong>Victor Tai (Tai Sing Thong)</strong> · REN 26739 · The Roof Realty · Johor Bahru, Malaysia</p>
+  <p>WhatsApp <a href="https://wa.me/60177757229" rel="me">+6017-775 7229</a></p>
+  <p class="socials"><a href="https://www.facebook.com/share/1Xb4AGVCfv/" rel="me">Facebook</a> · <a href="https://www.facebook.com/200843523787654" rel="me">Facebook Page</a> · <a href="https://www.instagram.com/victor_lin_dao/" rel="me">Instagram</a> · <a href="https://www.tiktok.com/@victortai92" rel="me">TikTok</a> · <a href="https://www.youtube.com/@VictorLinDao92" rel="me">YouTube</a> · <a href="https://xhslink.cn/m/2DWDDkfRTQM" rel="me">Xiaohongshu</a> · <a href="https://www.douyin.com/user/MS4wLjABAAAAfKpoUUaOoF7L4MM144zqRURAXpMu5CcbGpF7_7wQWyM" rel="me">Douyin</a> · <a href="https://www.google.com/maps?cid=2041028174220568408" rel="me">Google</a></p>
+  <p class="small">Figures on this site are for general reference. Confirm tax and loan matters with your tax agent and banker. Last updated 2027-01-01.</p>
+</footer>
+<a class="wa-float" href="https://wa.me/60177757229?text=Hi%20Victor%2C%20I%20found%20you%20through%20your%20website.">WhatsApp Victor</a>
+</div>
+<script src="/assets/tools.js?v=41393199"></script><script>initTools()</script>
+</body>
+</html>
